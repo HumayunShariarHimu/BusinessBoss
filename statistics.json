@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-26T22:00:47Z",
+  "total_establishments": 63348,
+  "total_data": 41705,
+  "sent": 36074,
+  "documents": {
+    "nid": 174,
+    "trade_license": 205,
+    "fire_license": 87,
+    "other_license": 12,
+    "other": 164
+  },
+  "contacts": {
+    "mobile_numbers": 0,
+    "email_ids": 0,
+    "establishments_with_mobile": 0,
+    "establishments_with_email": 0
+  },
+  "establishments_by_status": {
+    "done": 6086,
+    "error": 47242,
+    "no_eligible_docs": 6551,
+    "partial": 3469
+  },
+  "attachments_by_status": {
+    "error": 5631,
+    "sent": 36074
+  },
+  "note": "Historical doc-type/contact totals backfill from persisted metadata as establishments are re-scanned; exact totals only."
+}
