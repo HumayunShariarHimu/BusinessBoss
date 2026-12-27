@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T22:00:47Z",
+  "updated_at": "2026-12-27T00:31:35Z",
   "total_establishments": 63348,
-  "total_data": 41705,
-  "sent": 36074,
+  "total_data": 44408,
+  "sent": 38744,
   "documents": {
     "nid": 174,
     "trade_license": 205,
@@ -17,14 +17,14 @@
     "establishments_with_email": 0
   },
   "establishments_by_status": {
-    "done": 6086,
-    "error": 47242,
-    "no_eligible_docs": 6551,
-    "partial": 3469
+    "done": 6823,
+    "error": 45241,
+    "no_eligible_docs": 7791,
+    "partial": 3493
   },
   "attachments_by_status": {
-    "error": 5631,
-    "sent": 36074
+    "error": 5664,
+    "sent": 38744
   },
-  "note": "Historical doc-type/contact totals backfill from persisted metadata as establishments are re-scanned; exact totals only."
+  "note": "Updated from completed run 52008830324 checkpoint. GitHub Actions currently disabled for account (support appeal needed); doc-type/contact totals only from persisted metadata."
 }
