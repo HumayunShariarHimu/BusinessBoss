@@ -61,13 +61,6 @@
       color: white;
       text-decoration: underline;
     }
-    .stats-wrap { max-width: 760px; margin: 24px auto 90px auto; color: #e8ffe8; }
-    .stats-title { color: lime; text-align: center; margin-bottom: 14px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-    .stat-card { background: #142014; border: 1px solid #2e5d2e; border-radius: 10px; padding: 14px; text-align: center; }
-    .stat-num { font-size: 26px; font-weight: bold; color: lime; display: block; }
-    .stat-label { font-size: 14px; color: #cfe8cf; }
-    .stats-updated { text-align: center; font-size: 12px; color: #9db99d; margin-top: 10px; }
   </style>
 </head>
 
@@ -88,45 +81,6 @@
         <script async src="https://cse.google.com/cse.js?cx=b48d38d68c13347d9"></script>
         <div class="gcse-search"></div>
       </div>
-      <section class="stats-wrap" id="statistics">
-        <h4 class="stats-title">📊 পরিসংখ্যান (Statistics)</h4>
-        <div class="stats-grid">
-          <div class="stat-card"><span class="stat-num" data-stat="total_establishments">—</span><span class="stat-label">মোট প্রতিষ্ঠান</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="total_data">—</span><span class="stat-label">মোট ডেটা</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="sent">—</span><span class="stat-label">ব্যাকআপ সম্পন্ন</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="nid">—</span><span class="stat-label">মোট NID</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="trade_license">—</span><span class="stat-label">মোট ট্রেড লাইসেন্স</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="fire_license">—</span><span class="stat-label">মোট ফায়ার লাইসেন্স</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="other_license">—</span><span class="stat-label">অন্যান্য লাইসেন্স</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="other">—</span><span class="stat-label">অন্যান্য ডকুমেন্ট</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="mobile_numbers">—</span><span class="stat-label">মোবাইল নম্বর</span></div>
-          <div class="stat-card"><span class="stat-num" data-stat="email_ids">—</span><span class="stat-label">ইমেইল ID</span></div>
-        </div>
-        <p class="stats-updated" id="statsUpdated">Statistics loading…</p>
-      </section>
-      <script>
-        (function () {
-          function fmt(n) { return (n === undefined || n === null) ? '—' : Number(n).toLocaleString('en-IN'); }
-          function set(k, v) { var el = document.querySelector('[data-stat="' + k + '"]'); if (el) el.textContent = fmt(v); }
-          fetch('./statistics.json', { cache: 'no-store' })
-            .then(function (r) { return r.json(); })
-            .then(function (s) {
-              set('total_establishments', s.total_establishments);
-              set('total_data', s.total_data);
-              set('sent', s.sent);
-              var d = s.documents || {};
-              set('nid', d.nid); set('trade_license', d.trade_license);
-              set('fire_license', d.fire_license); set('other_license', d.other_license); set('other', d.other);
-              var c = s.contacts || {};
-              set('mobile_numbers', c.mobile_numbers); set('email_ids', c.email_ids);
-              document.getElementById('statsUpdated').textContent =
-                'সর্বশেষ আপডেট: ' + (s.updated_at || '') + ' (প্রতি ব্যাকআপ run শেষে স্বয়ংক্রিয়ভাবে আপডেট হয়)';
-            })
-            .catch(function () {
-              document.getElementById('statsUpdated').textContent = 'Statistics এখনো প্রস্তুত নয় — প্রথম ব্যাকআপ run শেষে এখানে সংখ্যা দেখাবে।';
-            });
-        })();
-      </script>
       <tfoot class="report-footer">
         <tr>
           <td>
